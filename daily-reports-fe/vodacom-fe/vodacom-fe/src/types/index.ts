@@ -459,7 +459,11 @@ export interface ReportEmailSubscriptionPayload {
   timezone: string
   attachment_format: ReportEmailFormat
   enabled: boolean
+  /** Which report the subscription sends. Omitted = the Daily Report. */
+  report_type?: ReportEmailReportType
 }
+
+export type ReportEmailReportType = 'DAILY_REPORT' | 'CNE_CHANGES'
 
 export interface ReportEmailSubscription extends ReportEmailSubscriptionPayload {
   id: number
@@ -578,4 +582,67 @@ export interface TaskReminderExecutionsResponse {
   count: number
   limit: number
   offset: number
+}
+
+// ─── CNE Changes report ────────────────────────────────────────────────────────
+
+export type ChangeTimeWindow = 'Day' | 'Night'
+
+export interface ChangeReportRecord {
+  division: string
+  assignee_group: string
+  request_id: string
+  task_id: string
+  scheduled_start: string | null
+  scheduled_end: string | null
+  time_window: ChangeTimeWindow
+  system_ci: string
+  product_category: string | null
+  summary: string | null
+  assignee: string | null
+  status: string | null
+  status_reason: string | null
+  change_status: string | null
+  refreshed_at: string | null
+}
+
+/** Counts per Helix status (exact status text) plus `total`. */
+export type ChangeStatusCounts = Record<string, number>
+
+export interface ChangeReportGroup {
+  assignee_group: string
+  rows: { Total: ChangeStatusCounts; Day: ChangeStatusCounts; Night: ChangeStatusCounts }
+}
+
+export interface ChangeReportDivision {
+  division: string
+  total: number
+  day: number
+  night: number
+  groups: ChangeReportGroup[]
+}
+
+export interface ChangeReportViewResponse {
+  report_date: string
+  period: 'day' | 'week'
+  date_from: string
+  date_to: string
+  current_date: string
+  is_historical: boolean
+  timezone: string
+  filters: { division: string | null; assignee_group: string | null; status: string | null; time_window: ChangeTimeWindow | null }
+  statuses: string[]
+  kpis: {
+    total_changes: number
+    day_changes: number
+    night_changes: number
+    by_status: Record<string, number>
+    division_count: number
+    assignee_group_count: number
+  }
+  breakdown: ChangeReportDivision[]
+  records: ChangeReportRecord[]
+  count: number
+  data_available: boolean
+  last_refreshed_at: string | null
 }

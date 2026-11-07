@@ -35,6 +35,7 @@ const NAV_REPORTS: NavItem[] = [
   { label: 'NSD Report',  href: '/daily-report/nsd',   icon: <FileText size={15} /> },
   { label: 'CVDI Report', href: '/daily-report/cvdi',  icon: <FileText size={15} /> },
   { label: 'CDN Report',  href: '/daily-report/cdn',   icon: <FileText size={15} /> },
+  { label: 'CNE Changes', href: '/changes',            icon: <FileText size={15} /> },
 ]
 
 const NAV_ADMIN: NavItem[] = [

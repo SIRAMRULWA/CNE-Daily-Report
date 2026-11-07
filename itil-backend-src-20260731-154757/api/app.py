@@ -90,6 +90,7 @@ def create_app() -> FastAPI:
             {"name": "Divisions", "description": "Division and assignee-group configuration."},
             {"name": "Daily Reports", "description": "Immutable selected-date report snapshots."},
             {"name": "Operations", "description": "Current operational records and summaries."},
+            {"name": "Change Reports", "description": "CNE Changes report: changes scheduled per day or week."},
             {"name": "Audit", "description": "Security and operator audit events."},
             {"name": "Report Subscriptions", "description": "Scheduled report delivery configuration."},
             {"name": "Report Deliveries", "description": "Report delivery history and manual delivery creation."},

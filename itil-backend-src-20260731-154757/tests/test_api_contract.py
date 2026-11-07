@@ -26,7 +26,7 @@ class ApiContractTests(unittest.TestCase):
 
     def test_canonical_v1_operation_count(self):
         v1 = [item for item in self.operations if item[0].startswith("/api/v1/")]
-        self.assertEqual(44, len(v1))
+        self.assertEqual(46, len(v1))
 
     def test_v1_operations_document_standard_errors(self):
         for path, method, operation in self.operations:

@@ -14,6 +14,7 @@ import type {
   TaskReminderExecution, TaskReminderExecutionStatus,
   TaskReminderExecutionsResponse, TaskReminderSubscription,
   TaskReminderSubscriptionPayload, TaskReminderSubscriptionsResponse,
+  ChangeReportViewResponse,
 } from '@/types'
 
 const BASE = (process.env.NEXT_PUBLIC_API_URL ?? '').replace(/\/$/, '')
@@ -694,4 +695,46 @@ export const taskRemindersApi = {
       method: 'POST',
       body: JSON.stringify({ subscription_id: subscriptionId }),
     }, true, false),
+}
+
+// ─── CNE Changes report ────────────────────────────────────────────────────────
+
+export interface ChangeReportFilters {
+  date?: string
+  period?: 'day' | 'week'
+  division?: string
+  assignee_group?: string
+  status?: string
+  time_window?: 'Day' | 'Night' | ''
+}
+
+function changeReportQuery(filters: ChangeReportFilters): string {
+  return buildQuery({
+    report_date: filters.date,
+    period: filters.period,
+    division: filters.division,
+    assignee_group: filters.assignee_group,
+    status: filters.status,
+    time_window: filters.time_window,
+  })
+}
+
+export const changeReportsApi = {
+  view: (filters: ChangeReportFilters = {}) =>
+    apiFetch<ChangeReportViewResponse>(`/change-reports${changeReportQuery(filters)}`),
+
+  /** Download the server-generated Excel workbook (same file as the email attachment). */
+  exportXlsx: async (filters: ChangeReportFilters = {}): Promise<{ blob: Blob; filename: string }> => {
+    const headers: Record<string, string> = { 'X-Request-ID': createRequestId() }
+    const token = getToken()
+    if (token) headers['Authorization'] = `Bearer ${token}`
+    const res = await fetchWithTimeout(`${BASE}${API_BASE_PATH}/change-reports/export${changeReportQuery(filters)}`, { headers })
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({})) as ApiErrorBody
+      throw new ApiError(messageFromApiError(body, validRequestId(body.request_id) ?? headers['X-Request-ID']), res.status, body)
+    }
+    const disposition = res.headers.get('content-disposition') ?? ''
+    const filename = /filename="?([^";]+)"?/.exec(disposition)?.[1] ?? 'cne-changes.xlsx'
+    return { blob: await res.blob(), filename }
+  },
 }

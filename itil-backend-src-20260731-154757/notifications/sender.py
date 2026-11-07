@@ -93,6 +93,9 @@ def _finish(delivery_id: int, status: str, recipients: list[str], record_count: 
 
 
 def send_subscription(subscription: dict, report_date: date, force: bool = False) -> str:
+    if subscription.get("report_type") == "CNE_CHANGES":
+        from notifications.change_sender import send_change_subscription
+        return send_change_subscription(subscription, report_date, force)
     delivery = _claim(subscription["id"], report_date)
     if not delivery:
         return "already_processed"

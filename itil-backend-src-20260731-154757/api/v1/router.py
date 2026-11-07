@@ -4,12 +4,14 @@ from datetime import date
 from typing import Literal
 
 from fastapi import APIRouter, Depends, Path, Query, Request
+from fastapi.responses import Response
 from pydantic import BaseModel, model_validator
 
 from api.auth import AuthenticatedUser, Role, require_at_least, require_roles
 from api.routers import auth, daily_report, divisions, health, helix_raw_reports
 from api.routers import report_emails, testing_cleanup, workspace
 from api.routers import task_reminders
+from api.routers import change_reports
 from api.schemas import STANDARD_ERROR_RESPONSES
 
 
@@ -157,6 +159,8 @@ add("/division-group-seed-jobs", divisions.seed_default_groups, ["POST"], tags=[
 # Snapshot reporting and live operational data are intentionally separate.
 add("/daily-reports", get_daily_report, ["GET"], tags=["Daily Reports"], summary="Get a daily report snapshot", dependencies=read_access)
 add("/daily-reports/records", list_daily_report_records, ["GET"], tags=["Daily Reports"], summary="List records from a report snapshot", dependencies=read_access)
+add("/change-reports", change_reports.get_change_report, ["GET"], tags=["Change Reports"], summary="Get the CNE Changes report", dependencies=read_access)
+router.add_api_route("/change-reports/export", change_reports.export_change_report, methods=["GET"], tags=["Change Reports"], summary="Export the CNE Changes report to Excel", dependencies=read_access, response_class=Response, responses={200: {"content": {"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {}}, "description": "Excel workbook"}})
 add("/operational-records", workspace.workspace_records, ["GET"], tags=["Operations"], summary="List current operational records", dependencies=read_access)
 add("/operational-records/summary", workspace.workspace_summary, ["GET"], tags=["Operations"], summary="Summarize current operational records", dependencies=read_access)
 add("/audit-events", workspace.workspace_activity_log, ["GET"], tags=["Audit"], summary="List audit events", dependencies=super_admin_access)

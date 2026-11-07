@@ -205,7 +205,13 @@ class ReportDeliveryService:
         }
 
     def _validate_subscription(self, values: dict) -> None:
-        self.validate_scope(values["division"], values.get("assignee_group"))
+        all_cne_changes = (
+            values.get("report_type") == "CNE_CHANGES"
+            and str(values.get("division") or "").upper() == "ALL"
+            and not values.get("assignee_group")
+        )
+        if not all_cne_changes:
+            self.validate_scope(values["division"], values.get("assignee_group"))
         self.validate_recipient_policy(
             values["recipients"] + values["cc_recipients"]
         )

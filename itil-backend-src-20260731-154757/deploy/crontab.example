@@ -14,3 +14,7 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
 # Report-email and task-reminder due checks run inside the API process. Do not
 # add separate sender cron jobs while those internal schedulers are enabled.
+
+# Refresh the CNE Changes report (changes scheduled 7 days back to 7 days ahead)
+# after the Daily Report pipeline. Independent of run-pipeline.sh.
+10 7 * * * cd /opt/itil-report-stack/current && /usr/bin/podman exec itil-backend-api bash /app/deploy/run-change-report.sh >> /opt/itil-report-stack/shared/logs/change-report-cron.log 2>&1

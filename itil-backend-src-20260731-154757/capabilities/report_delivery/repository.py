@@ -29,15 +29,15 @@ class ReportDeliveryRepository:
                 """INSERT INTO config.report_email_subscriptions
                    (name, division, assignee_group, recipients, cc_recipients,
                     frequency, weekday, send_time, timezone, attachment_format,
-                    enabled, created_by, updated_by)
-                   VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+                    enabled, created_by, updated_by, report_type)
+                   VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
                    RETURNING *""",
                 (
                     values["name"], values["division"], values.get("assignee_group"),
                     Json(values["recipients"]), Json(values["cc_recipients"]),
                     values["frequency"], values.get("weekday"), values["send_time"],
                     values["timezone"], values["attachment_format"], values["enabled"],
-                    actor, actor,
+                    actor, actor, values.get("report_type", "DAILY_REPORT"),
                 ),
             )
             return dict(cur.fetchone())
@@ -51,14 +51,14 @@ class ReportDeliveryRepository:
                    name=%s, division=%s, assignee_group=%s, recipients=%s,
                    cc_recipients=%s, frequency=%s, weekday=%s, send_time=%s,
                    timezone=%s, attachment_format=%s, enabled=%s, updated_by=%s,
-                   updated_at=NOW()
+                   report_type=%s, updated_at=NOW()
                    WHERE id=%s AND NOT deleted RETURNING *""",
                 (
                     values["name"], values["division"], values.get("assignee_group"),
                     Json(values["recipients"]), Json(values["cc_recipients"]),
                     values["frequency"], values.get("weekday"), values["send_time"],
                     values["timezone"], values["attachment_format"], values["enabled"],
-                    actor, subscription_id,
+                    actor, values.get("report_type", "DAILY_REPORT"), subscription_id,
                 ),
             )
             row = cur.fetchone()

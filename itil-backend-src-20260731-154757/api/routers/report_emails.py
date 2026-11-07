@@ -29,6 +29,7 @@ class SubscriptionPayload(BaseModel):
     timezone: str = "Africa/Johannesburg"
     attachment_format: Literal["XLSX", "CSV"] = "XLSX"
     enabled: bool = False
+    report_type: Literal["DAILY_REPORT", "CNE_CHANGES"] = "DAILY_REPORT"
 
     @field_validator("name", "division", "assignee_group")
     @classmethod
@@ -66,6 +67,9 @@ class SubscriptionPayload(BaseModel):
             )
         if self.frequency == "DAILY":
             self.weekday = None
+        if self.report_type == "CNE_CHANGES":
+            # The CNE Changes report is always an Excel workbook.
+            self.attachment_format = "XLSX"
         return self
 
 
