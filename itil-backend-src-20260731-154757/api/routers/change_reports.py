@@ -1,3 +1,4 @@
+# Author: Sihle Mrulwa
 """HTTP adapter for the CNE Changes report (screen payload and Excel export)."""
 
 from datetime import date

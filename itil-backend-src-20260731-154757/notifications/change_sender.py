@@ -1,3 +1,4 @@
+# Author: Sihle Mrulwa
 """Delivery of CNE Changes report subscriptions (report_type = CNE_CHANGES).
 
 Uses the existing subscription scheduler, claim/idempotency and delivery log;

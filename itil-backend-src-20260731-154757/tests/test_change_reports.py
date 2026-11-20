@@ -1,3 +1,4 @@
+# Author: Sihle Mrulwa
 """Tests for the CNE Changes report (rules, Helix mapping, summary, Excel, email, delivery)."""
 
 import unittest
@@ -28,12 +29,14 @@ def record(**overrides):
 
 
 class RuleTests(unittest.TestCase):
-    def test_day_is_0600_to_1759_and_night_is_1800_to_0559(self):
+    def test_am_is_day_and_pm_is_night(self):
+        self.assertEqual("Day", time_window(datetime(2026, 10, 29, 0, 0)))     # 12:00 AM
         self.assertEqual("Day", time_window(datetime(2026, 10, 29, 6, 0)))
-        self.assertEqual("Day", time_window(datetime(2026, 10, 29, 17, 59)))
-        self.assertEqual("Night", time_window(datetime(2026, 10, 29, 18, 0)))
-        self.assertEqual("Night", time_window(datetime(2026, 10, 29, 5, 59)))
-        self.assertEqual("Night", time_window(datetime(2026, 10, 29, 0, 30)))
+        self.assertEqual("Day", time_window(datetime(2026, 10, 29, 11, 59)))   # 11:59 AM
+        self.assertEqual("Night", time_window(datetime(2026, 10, 29, 12, 0)))  # 12:00 PM
+        self.assertEqual("Night", time_window(datetime(2026, 10, 29, 14, 0)))  # 2:00 PM
+        self.assertEqual("Night", time_window(datetime(2026, 10, 29, 23, 59)))
+        self.assertEqual("Day", time_window(None))
 
     def test_category_1_joins_product_category_tiers(self):
         self.assertEqual("Transport:CDN:Ops South", product_category("Transport", "CDN", "Ops South"))
@@ -73,7 +76,7 @@ class HelixSourceTests(unittest.TestCase):
         self.assertEqual("Transport:CDN:Ops North", row.product_category)
         self.assertEqual("Work In Progress", row.status)       # task status, as recorded
         self.assertEqual("Scheduled", row.change_status)
-        self.assertEqual("Night", row.time_window)              # starts 19:30
+        self.assertEqual("Night", row.time_window)              # starts 19:30 (PM)
         self.assertEqual("Updating CPM filters in MTO", row.summary)
 
 

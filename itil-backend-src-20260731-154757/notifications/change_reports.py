@@ -1,3 +1,4 @@
+# Author: Sihle Mrulwa
 """CNE Changes report email body and attachment.
 
 The body reuses the approved Daily Report email template (notifications/reports.py
@@ -16,8 +17,8 @@ from notifications.transport import Attachment
 
 TIME_BANDS = (
     ("Total", "Total Changes", "#EDF7ED", "#0A7A0A"),
-    ("Day", "Day (06:00&ndash;18:00)", "#EEF4FF", "#0057A8"),
-    ("Night", "Night (18:00&ndash;06:00)", "#F4EAF7", "#6A1B75"),
+    ("Day", "Day (AM)", "#EEF4FF", "#0057A8"),
+    ("Night", "Night (PM)", "#F4EAF7", "#6A1B75"),
 )
 
 
@@ -73,8 +74,8 @@ def html_body(view: dict, scope: str, filename: str) -> str:
       <tr><td style="padding:24px 30px 8px"><div style="font-size:11px;color:#737373;text-transform:uppercase;letter-spacing:.7px;font-weight:bold">{_period_label(view)}</div><div style="font-size:22px;font-weight:bold;margin-top:6px">Changes Breakdown</div><p style="font-size:12px;line-height:1.6;color:#525252;margin:8px 0 0">Official {html.escape(scope)} changes snapshot, grouped by assignee group and Helix status. The attached XLSX file contains the complete change-level data.</p></td></tr>
       <tr><td style="padding:18px 30px 8px"><table role="presentation" width="100%"><tr>
         <td width="32%" style="padding:14px 12px;background:#EDF7ED;border:1px solid #B8DFB8"><div style="font-size:9px;color:#0A7A0A;text-transform:uppercase;font-weight:bold">Total Changes</div><div style="font-size:25px;font-weight:bold;color:#0A7A0A;margin-top:5px">{total}</div><div style="font-size:9px;color:#0A7A0A;margin-top:3px">Across {kpis['division_count']} divisions &bull; {kpis['assignee_group_count']} groups</div></td><td width="2%">&nbsp;</td>
-        <td width="32%" style="padding:14px 12px;background:#EEF4FF;border:1px solid #B8CEFF"><div style="font-size:9px;color:#0057A8;text-transform:uppercase;font-weight:bold">Day Changes</div><div style="font-size:25px;font-weight:bold;color:#0057A8;margin-top:5px">{kpis['day_changes']}</div><div style="font-size:9px;color:#0057A8;margin-top:3px">{_pct(kpis['day_changes'], total)} &bull; start 06:00&ndash;18:00</div></td><td width="2%">&nbsp;</td>
-        <td width="32%" style="padding:14px 12px;background:#F4EAF7;border:1px solid #DDBFE6"><div style="font-size:9px;color:#6A1B75;text-transform:uppercase;font-weight:bold">Night Changes</div><div style="font-size:25px;font-weight:bold;color:#6A1B75;margin-top:5px">{kpis['night_changes']}</div><div style="font-size:9px;color:#6A1B75;margin-top:3px">{_pct(kpis['night_changes'], total)} &bull; start 18:00&ndash;06:00</div></td>
+        <td width="32%" style="padding:14px 12px;background:#EEF4FF;border:1px solid #B8CEFF"><div style="font-size:9px;color:#0057A8;text-transform:uppercase;font-weight:bold">Day Changes</div><div style="font-size:25px;font-weight:bold;color:#0057A8;margin-top:5px">{kpis['day_changes']}</div><div style="font-size:9px;color:#0057A8;margin-top:3px">{_pct(kpis['day_changes'], total)} &bull; start AM (00:00&ndash;11:59)</div></td><td width="2%">&nbsp;</td>
+        <td width="32%" style="padding:14px 12px;background:#F4EAF7;border:1px solid #DDBFE6"><div style="font-size:9px;color:#6A1B75;text-transform:uppercase;font-weight:bold">Night Changes</div><div style="font-size:25px;font-weight:bold;color:#6A1B75;margin-top:5px">{kpis['night_changes']}</div><div style="font-size:9px;color:#6A1B75;margin-top:3px">{_pct(kpis['night_changes'], total)} &bull; start PM (12:00&ndash;23:59)</div></td>
       </tr></table></td></tr>
       <tr><td style="padding:4px 30px 8px"><table role="presentation" width="100%"><tr>
         <td style="padding:14px 12px;background:#EAF7F4;border:1px solid #A8DCD3"><div style="font-size:9px;color:#007C6C;text-transform:uppercase;font-weight:bold">Closed Changes</div><div style="font-size:25px;font-weight:bold;color:#007C6C;margin-top:5px">{closed}</div><div style="font-size:9px;color:#007C6C;margin-top:3px">Helix status: Closed &bull; {_period_label(view)}</div></td>

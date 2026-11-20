@@ -12,6 +12,7 @@ The supported API base is `/api/v1`. Use:
 - `docs/pipeline-reporting-lld.md` for extraction and transformation rules.
 - `docs/task-reminders.md` for reminder behavior.
 - `docs/Production Readiness Package.md` for the current production design.
+- `docs/cne-changes-report.md` for the CNE Changes report (daily and weekly).
 
 ## Architecture
 

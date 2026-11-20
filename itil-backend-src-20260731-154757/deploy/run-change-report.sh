@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Author: Sihle Mrulwa
 # Refresh the CNE Changes report. Runs separately from run-pipeline.sh, so a
 # Changes failure can never affect the Daily Report pipeline or its emails.
 set -euo pipefail

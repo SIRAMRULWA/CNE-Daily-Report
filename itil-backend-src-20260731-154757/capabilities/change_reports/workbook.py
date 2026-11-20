@@ -1,3 +1,4 @@
+# Author: Sihle Mrulwa
 """Excel workbook for the CNE Changes report, in the existing attachment style.
 
 Same styling as notifications/reports.py: red header row with white bold text,

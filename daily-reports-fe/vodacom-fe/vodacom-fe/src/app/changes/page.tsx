@@ -1,3 +1,4 @@
+// Author: Sihle Mrulwa
 "use client";
 
 import { Fragment, useMemo, useState } from "react";
@@ -27,8 +28,8 @@ const DEFAULT_STATUS_STYLE = { bg: "bg-[#F0F0F0]", text: "text-[#5C5C5C]", dot: 
 
 const BAND_STYLE: Record<TimeBand, { label: string; labelBg: string; labelText: string; rowBg: string; totalText: string }> = {
   Total: { label: "Total Changes", labelBg: "bg-[#EDF7ED]", labelText: "text-[#0A7A0A]", rowBg: "", totalText: "text-[#0A7A0A]" },
-  Day: { label: "Day (06:00–18:00)", labelBg: "bg-[#EEF4FF]", labelText: "text-[#0057A8]", rowBg: "bg-[#F7FAFF]", totalText: "text-[#0057A8]" },
-  Night: { label: "Night (18:00–06:00)", labelBg: "bg-[#F4EAF7]", labelText: "text-[#6B21A8]", rowBg: "bg-[#FCF8FD]", totalText: "text-[#6B21A8]" },
+  Day: { label: "Day (AM)", labelBg: "bg-[#EEF4FF]", labelText: "text-[#0057A8]", rowBg: "bg-[#F7FAFF]", totalText: "text-[#0057A8]" },
+  Night: { label: "Night (PM)", labelBg: "bg-[#F4EAF7]", labelText: "text-[#6B21A8]", rowBg: "bg-[#FCF8FD]", totalText: "text-[#6B21A8]" },
 };
 const BANDS: TimeBand[] = ["Total", "Day", "Night"];
 
@@ -316,8 +317,8 @@ export default function ChangesReportPage() {
         <div className="grid grid-cols-5 gap-3">
           {[
             { label: "Total Changes", value: kpis?.total_changes ?? 0, variant: "default", icon: <CalendarDays size={28} />, sub: `Across ${kpis?.division_count ?? 0} divisions`, patch: { time_window: "" as const } },
-            { label: "Day Changes", value: kpis?.day_changes ?? 0, variant: "info", icon: <Sun size={28} />, sub: "Start 06:00–18:00", patch: { time_window: "Day" as const } },
-            { label: "Night Changes", value: kpis?.night_changes ?? 0, variant: "default", icon: <Moon size={28} />, sub: "Start 18:00–06:00", patch: { time_window: "Night" as const } },
+            { label: "Day Changes", value: kpis?.day_changes ?? 0, variant: "info", icon: <Sun size={28} />, sub: "Start AM (00:00–11:59)", patch: { time_window: "Day" as const } },
+            { label: "Night Changes", value: kpis?.night_changes ?? 0, variant: "default", icon: <Moon size={28} />, sub: "Start PM (12:00–23:59)", patch: { time_window: "Night" as const } },
             { label: "Closed", value: kpis?.by_status?.Closed ?? 0, variant: "teal", icon: <Download size={28} />, sub: "Helix status: Closed", patch: { status: "Closed" } },
             { label: "Assignee Groups", value: kpis?.assignee_group_count ?? 0, variant: "default", icon: <Users size={28} />, sub: "Departments with changes", patch: null },
           ].map((item, index) => (

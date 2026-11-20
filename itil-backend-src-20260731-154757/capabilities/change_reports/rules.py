@@ -1,3 +1,4 @@
+# Author: Sihle Mrulwa
 """Business rules for the CNE Changes report."""
 
 from __future__ import annotations
@@ -6,8 +7,9 @@ import os
 from dataclasses import dataclass
 from datetime import datetime, time
 
-DAY_STARTS = time(6, 0)
-NIGHT_STARTS = time(18, 0)
+# Confirmed rule: the AM/PM of the scheduled start decides the Time column.
+# AM (00:00-11:59) = Day, PM (12:00-23:59) = Night.
+NOON = time(12, 0)
 SYSTEM_CI = "Change"          # System(CI's) is fixed for now.
 
 # Display order for Helix task statuses. Statuses are shown exactly as Helix
@@ -17,11 +19,14 @@ STATUS_ORDER = ["Staged", "Assigned", "Pending", "Work In Progress", "Work in Pr
 
 
 def time_window(scheduled_start: datetime | None) -> str:
-    """Day = scheduled start 06:00-17:59; Night = 18:00-05:59 (workspace time)."""
+    """Day = scheduled start in the AM (00:00-11:59); Night = PM (12:00-23:59).
+
+    Times are workspace-local (Africa/Johannesburg). A change with no
+    scheduled start is shown as Day.
+    """
     if scheduled_start is None:
         return "Day"
-    start = scheduled_start.time()
-    return "Day" if DAY_STARTS <= start < NIGHT_STARTS else "Night"
+    return "Day" if scheduled_start.time() < NOON else "Night"
 
 
 def product_category(*tiers: str | None) -> str | None:

@@ -1,3 +1,4 @@
+# Author: Sihle Mrulwa
 """PostgreSQL access for the CNE Changes report."""
 
 from __future__ import annotations
